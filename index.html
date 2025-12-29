@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transforme Sua Vida em 30 Dias - Método Comprovado</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+        }
+
+        .video-placeholder {
+            width: 100%;
+            max-width: 640px;
+            height: 360px;
+            margin: 30px auto;
+            background: linear-gradient(45deg, #1a1a1a 0%, #2d2d2d 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-placeholder::before {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-placeholder::after {
+            content: '▶';
+            position: absolute;
+            font-size: 30px;
+            color: #667eea;
+            margin-left: 5px;
+            z-index: 1;
+        }
+
+        .video-text {
+            position: absolute;
+            bottom: 20px;
+            color: white;
+            font-size: 1.1em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 20px 50px;
+            font-size: 1.3em;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(255,107,107,0.4);
+            margin: 20px 0;
+        }
+
+        .cta-button:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 25px rgba(255,107,107,0.5);
+        }
+
+        .section {
+            background: white;
+            padding: 40px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .section h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .benefit-card {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .benefit-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+        }
+
+        .benefit-card h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .testimonials {
+            margin: 40px 0;
+        }
+
+        .testimonial {
+            background: #f8f9fa;
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .testimonial-name {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .stars {
+            color: #ffd700;
+            font-size: 1.2em;
+        }
+
+        .guarantee {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .guarantee-badge {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .guarantee h3 {
+            font-size: 2em;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .price-section {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 10px;
+            margin: 40px 0;
+        }
+
+        .old-price {
+            font-size: 1.5em;
+            text-decoration: line-through;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .new-price {
+            font-size: 3em;
+            font-weight: bold;
+            color: #ff6b6b;
+            margin-bottom: 20px;
+        }
+
+        .urgency {
+            background: #ff6b6b;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 30px 0;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .faq {
+            margin-top: 40px;
+        }
+
+        .faq-item {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .faq-question {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.8em;
+            }
+
+            .hero p {
+                font-size: 1.1em;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            .benefits {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1>Descubra o Método que Transformou a Vida de Mais de 10.000 Pessoas em Apenas 30 Dias</h1>
+            <p>Assista este vídeo até o final e descubra como você pode alcançar resultados extraordinários</p>
+        </div>
+
+        <div class="video-placeholder">
+            <div class="video-text">📹 Vídeo Exclusivo - Assista Agora</div>
+        </div>
+
+        <div style="text-align: center;">
+            <a href="#oferta" class="cta-button pulse">QUERO TRANSFORMAR MINHA VIDA AGORA</a>
+        </div>
+
+        <div class="section">
+            <h2>Por Que Este Método Funciona?</h2>
+            <div class="benefits">
+                <div class="benefit-card">
+                    <div class="benefit-icon">🎯</div>
+                    <h3>Sistema Passo a Passo</h3>
+                    <p>Método validado e testado por milhares de pessoas com resultados comprovados</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">⚡</div>
+                    <h3>Resultados Rápidos</h3>
+                    <p>Veja mudanças significativas em apenas 30 dias seguindo nosso sistema</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🏆</div>
+                    <h3>Suporte Completo</h3>
+                    <p>Comunidade exclusiva e mentoria para garantir seu sucesso</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section testimonials">
+            <h2>Veja o Que Nossos Alunos Dizem</h2>
+
+            <div class="testimonial">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">M</div>
+                    <div>
+                        <div class="testimonial-name">Maria Silva</div>
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p>"Em apenas 3 semanas já vi resultados incríveis! Minha vida mudou completamente. Recomendo para todos que querem uma transformação real."</p>
+            </div>
+
+            <div class="testimonial">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">J</div>
+                    <div>
+                        <div class="testimonial-name">João Santos</div>
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p>"Estava cético no início, mas os resultados falam por si. Melhor investimento que já fiz em mim mesmo. Valeu cada centavo!"</p>
+            </div>
+
+            <div class="testimonial">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">A</div>
+                    <div>
+                        <div class="testimonial-name">Ana Costa</div>
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p>"O suporte é excepcional e o conteúdo é extremamente prático. Consegui implementar tudo facilmente e os resultados apareceram rapidamente."</p>
+            </div>
+        </div>
+
+        <div class="guarantee">
+            <div class="guarantee-badge">✓</div>
+            <h3>Garantia Incondicional de 30 Dias</h3>
+            <p style="font-size: 1.1em; line-height: 1.8;">Se você não ficar completamente satisfeito com os resultados, devolvemos 100% do seu dinheiro. Sem perguntas, sem complicação.</p>
+        </div>
+
+        <div class="section" id="oferta">
+            <h2>Oferta Especial Por Tempo Limitado</h2>
+
+            <div class="urgency">
+                ⏰ ATENÇÃO: Esta oferta expira em 24 horas!
+            </div>
+
+            <div class="price-section">
+                <div class="old-price">De R$ 997,00</div>
+                <div class="new-price">Por apenas R$ 197,00</div>
+                <p style="font-size: 1.2em; margin-bottom: 20px;">Ou 12x de R$ 19,70 sem juros</p>
+                <a href="#" class="cta-button" onclick="alert('Redirecionando para o checkout...'); return false;">GARANTIR MINHA VAGA AGORA</a>
+                <p style="margin-top: 20px; color: #666;">🔒 Compra 100% Segura e Protegida</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>O Que Você Vai Receber</h2>
+            <ul style="font-size: 1.1em; line-height: 2; list-style: none; padding: 0;">
+                <li>✅ Acesso completo à plataforma com +50 módulos exclusivos</li>
+                <li>✅ Comunidade VIP no Telegram com suporte diário</li>
+                <li>✅ 4 Bônus Exclusivos (valor de R$ 497)</li>
+                <li>✅ Certificado de conclusão reconhecido</li>
+                <li>✅ Atualizações gratuitas vitalícias</li>
+                <li>✅ Acesso imediato após a confirmação do pagamento</li>
+            </ul>
+        </div>
+
+        <div class="section faq">
+            <h2>Perguntas Frequentes</h2>
+
+            <div class="faq-item">
+                <div class="faq-question">Quanto tempo tenho de acesso?</div>
+                <div class="faq-answer">Você terá acesso vitalício a todo o conteúdo, incluindo todas as atualizações futuras.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Funciona para iniciantes?</div>
+                <div class="faq-answer">Sim! O método foi desenvolvido para pessoas de todos os níveis, desde iniciantes até avançados.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">E se eu não gostar?</div>
+                <div class="faq-answer">Você tem 30 dias de garantia incondicional. Se não gostar, devolvemos 100% do seu investimento.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Quando recebo o acesso?</div>
+                <div class="faq-answer">Imediatamente após a confirmação do pagamento, você receberá os dados de acesso por email.</div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin: 60px 0;">
+            <h2 style="color: #667eea; margin-bottom: 30px;">Não Perca Esta Oportunidade Única</h2>
+            <a href="#oferta" class="cta-button pulse">SIM, EU QUERO COMEÇAR AGORA</a>
+        </div>
+
+        <div class="footer">
+            <p>© 2025 - Todos os direitos reservados</p>
+            <p style="margin-top: 10px;">Política de Privacidade | Termos de Uso | Contato</p>
+        </div>
+    </div>
+</body>
+</html>
